@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProtoKI – Beratungsprotokolle in 5 Minuten statt 30</title>
+    <meta name="description" content="ProtoKI erstellt §61-VVG-konforme Beratungsprotokolle in 5 Minuten. Für Versicherungsmakler, die Zeit sparen wollen.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #4b5563;
+            line-height: 1.6;
+            background: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        h1, h2, h3 {
+            color: #1a1a1a;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* ==================== NAVBAR ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 0;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+        .logo span {
+            color: #2563eb;
+        }
+        .btn {
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+            padding: 14px 32px;
+            font-size: 16px;
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        .btn-nav {
+            padding: 10px 24px;
+            font-size: 14px;
+        }
+        .btn-hero {
+            width: 100%;
+            max-width: 400px;
+            padding: 18px 32px;
+            font-size: 18px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-cta-large {
+            padding: 20px 48px;
+            font-size: 20px;
+            border-radius: 12px;
+        }
+        /* ==================== SECTION 1: HERO ==================== */
+        .hero {
+            padding: 140px 0 80px;
+            text-align: center;
+            background: #ffffff;
+        }
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.15;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero .subline {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-cta-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        .trust-line {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .trust-item .check {
+            color: #22c55e;
+            font-weight: 700;
+        }
+        /* Browser Mockup */
+        .mockup-wrapper {
+            max-width: 900px;
+            margin: 48px auto 0;
+        }
+        .browser-mockup {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        .browser-bar {
+            background: #f3f4f6;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .browser-dot.red { background: #ef4444; }
+        .browser-dot.yellow { background: #f59e0b; }
+        .browser-dot.green { background: #22c55e; }
+        .browser-url {
+            background: #ffffff;
+            border-radius: 6px;
+            padding: 6px 16px;
+            font-size: 13px;
+            color: #9ca3af;
+            margin-left: 12px;
+            flex: 1;
+            border: 1px solid #e5e7eb;
+        }
+        .browser-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: 350px;
+        }
+        .mockup-left {
+            padding: 32px;
+            border-right: 1px solid #e5e7eb;
+        }
+        .mockup-right {
+            padding: 32px;
+            background: #f9fafb;
+        }
+        .mockup-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mockup-title .icon {
+            font-size: 16px;
+        }
+        .form-field {
+            margin-bottom: 14px;
+        }
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .form-input {
+            width: 100%;
+            height: 36px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 0 10px;
+            font-size: 13px;
+            color: #374151;
+        }
+        .protocol-badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+        .protocol-section {
+            margin-bottom: 16px;
+        }
+        .protocol-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+        .protocol-line {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+        .protocol-line.w75 { width: 75%; }
+        .protocol-line.w90 { width: 90%; }
+        .protocol-line.w60 { width: 60%; }
+        .protocol-line.w85 { width: 85%; }
+        .protocol-line.w70 { width: 70%; }
+        .protocol-line.w50 { width: 50%; }
+        /* ==================== SECTION 2: PROBLEM ==================== */
+        .problem {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 56px;
+            color: #1a1a1a;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .problem-card {
+            text-align: center;
+        }
+        .problem-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .problem-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+        .problem-card p {
+            font-size: 16px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+        /* ==================== SECTION 3: SOLUTION ==================== */
+        .solution {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+        .steps-wrapper {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            gap: 0;
+            align-items: flex-start;
+            margin-bottom: 48px;
+        }
+        .step-card {
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 32px 28px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        .step-card:hover {
+            border-color: #2563eb;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.1);
+        }
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #2563eb;
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+        .step-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+        }
+        .step-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .step-card ul li {
+            font-size: 14px;
+            color: #4b5563;
+            padding: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-card ul li::before {
+            content: "•";
+            color: #2563eb;
+            font-weight: 700;
+        }
+        .step-time {
+            display: inline-block;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 20px;
+        }
+        .step-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #2563eb;
+            padding: 0 8px;
+            margin-top: 80px;
+        }
+        .time-summary {
+            text-align: center;
+            background: #eff6ff;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .time-summary p {
+            font-size: 18px;
+            color: #1e40af;
+            margin-bottom: 4px;
+        }
+        .time-summary p strong {
+            color: #1a1a1a;
+        }
+        .time-summary .highlight {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+        /* ==================== SECTION 4: BENEFITS ==================== */
+        .benefits {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+        .benefit-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px 32px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+        }
+        .benefit-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            transform: translateY(-2px);
+        }
+        .benefit-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .benefit-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+        .benefit-card p {
+            font-size: 16px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+        /* ==================== SECTION 5: SOCIAL PROOF ==================== */
+        .social-proof {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .testimonial-card {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 36px;
+            border: 1px solid #e5e7eb;
+            position: relative;
+        }
+        .quote-mark {
+            font-size: 48px;
+            color: #2563eb;
+            opacity: 0.2;
+            line-height: 1;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .testimonial-card blockquote {
+            font-size: 16px;
+            color: #374151;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .testimonial-author {
+            font-size: 14px;
+        }
+        .testimonial-author strong {
+            color: #1a1a1a;
+            display: block;
+        }
+        .testimonial-author span {
+            color: #6b7280;
+        }
+        /* ==================== SECTION 6: CTA + FAQ ==================== */
+        .final-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            text-align: center;
+        }
+        .final-cta h2 {
+            font-size: 40px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 32px;
+        }
+        .urgency-badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+        }
+        .cta-trust-list {
+            list-style: none;
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .cta-trust-list li {
+            font-size: 15px;
+            color: #4b5563;
+        }
+        .cta-trust-list li .check {
+            color: #22c55e;
+            font-weight: 700;
+            margin-right: 4px;
+        }
+        .cta-extra {
+            margin-top: 24px;
+            font-size: 14px;
+            color: #6b7280;
+            font-style: italic;
+        }
+        /* FAQ */
+        .faq {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+        .faq-list {
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 24px 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .faq-question:hover {
+            color: #2563eb;
+        }
+        .faq-chevron {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            color: #9ca3af;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+            color: #2563eb;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+        }
+        .faq-answer p {
+            padding: 0 0 24px;
+            font-size: 16px;
+            color: #4b5563;
+            line-height: 1.7;
+        }
+        /* ==================== FOOTER ==================== */
+        .footer {
+            padding: 40px 0;
+            background: #1a1a1a;
+            color: #9ca3af;
+            text-align: center;
+        }
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+        .footer-logo span {
+            color: #2563eb;
+        }
+        .footer-links {
+            margin-bottom: 16px;
+        }
+        .footer-links a {
+            color: #9ca3af;
+            font-size: 14px;
+            margin: 0 12px;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+        .footer-bottom {
+            font-size: 14px;
+        }
+        .footer-bottom .heart {
+            color: #ef4444;
+        }
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 120px 0 60px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero .subline {
+                font-size: 17px;
+            }
+            .section-title {
+                font-size: 28px;
+                margin-bottom: 40px;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .steps-wrapper {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .step-arrow {
+                transform: rotate(90deg);
+                margin-top: 0;
+                padding: 0;
+            }
+            .browser-content {
+                grid-template-columns: 1fr;
+            }
+            .mockup-left {
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .final-cta h2 {
+                font-size: 28px;
+            }
+            .trust-line {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+            .btn-hero {
+                max-width: 100%;
+            }
+            .problem, .solution, .benefits, .social-proof, .final-cta, .faq {
+                padding: 48px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">Proto<span>KI</span></div>
+        <a href="https://tally.so/r/gD0r4N" target="_blank" rel="noopener" class="btn btn-primary btn-nav">Warteliste beitreten</a>
+    </div>
+</nav>
+<!-- ==================== SECTION 1: HERO ==================== -->
+<section class="hero">
+    <div class="container">
+        <h1>Beratungsprotokolle in 5 Minuten statt 30. §61-VVG-konform.</h1>
+        <p class="subline">Für Versicherungsmakler, die ihre Dokumentationspflicht nicht mehr hassen wollen.</p>
+        <div class="hero-cta-wrapper">
+            <a href="https://tally.so/r/gD0r4N" target="_blank" rel="noopener" class="btn btn-primary btn-hero">Kostenlos testen — keine Kreditkarte</a>
+            <div class="trust-line">
+                <span class="trust-item"><span class="check">✓</span> Keine Kreditkarte</span>
+                <span class="trust-item"><span class="check">✓</span> 5 Protokolle/Monat gratis</span>
+                <span class="trust-item"><span class="check">✓</span> DSGVO-konform</span>
+            </div>
+        </div>
+        <!-- Browser Mockup -->
+        <div class="mockup-wrapper">
+            <div class="browser-mockup">
+                <div class="browser-bar">
+                    <div class="browser-dot red"></div>
+                    <div class="browser-dot yellow"></div>
+                    <div class="browser-dot green"></div>
+                    <div class="browser-url">app.protoki.de/protokoll/neu</div>
+                </div>
+                <div class="browser-content">
+                    <div class="mockup-left">
+                        <div class="mockup-title"><span class="icon">📝</span> Beratungsdaten eingeben</div>
+                        <div class="form-field">
+                            <span class="form-label">Kundenname</span>
+                            <div class="form-input" style="display:flex;align-items:center;">Max Mustermann</div>
+                        </div>
+                        <div class="form-field">
+                            <span class="form-label">Versicherungssparte</span>
+                            <div class="form-input" style="display:flex;align-items:center;">Berufsunfähigkeit</div>
+                        </div>
+                        <div class="form-field">
+                            <span class="form-label">Bedarfsanalyse</span>
+                            <div class="form-input" style="display:flex;align-items:center;height:60px;align-items:flex-start;padding-top:8px;">Absicherung BU, mtl. Rente 2.000€...</div>
+                        </div>
+                        <div class="form-field">
+                            <span class="form-label">Empfehlung</span>
+                            <div class="form-input" style="display:flex;align-items:center;">Alte Leipziger BV10</div>
+                        </div>
+                    </div>
+                    <div class="mockup-right">
+                        <div class="mockup-title"><span class="icon">📄</span> Generiertes Protokoll</div>
+                        <span class="protocol-badge">✓ §61 VVG konform</span>
+                        <div class="protocol-section">
+                            <div class="protocol-section-title">1. Kundendaten</div>
+                            <div class="protocol-line w90"></div>
+                            <div class="protocol-line w75"></div>
+                        </div>
+                        <div class="protocol-section">
+                            <div class="protocol-section-title">2. Bedarfsanalyse</div>
+                            <div class="protocol-line w85"></div>
+                            <div class="protocol-line w70"></div>
+                            <div class="protocol-line w60"></div>
+                        </div>
+                        <div class="protocol-section">
+                            <div class="protocol-section-title">3. Risikohinweise</div>
+                            <div class="protocol-line w90"></div>
+                            <div class="protocol-line w75"></div>
+                        </div>
+                        <div class="protocol-section">
+                            <div class="protocol-section-title">4. Empfehlung &amp; Begründung</div>
+                            <div class="protocol-line w85"></div>
+                            <div class="protocol-line w50"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ==================== SECTION 2: PROBLEM ==================== -->
+<section class="problem">
+    <div class="container">
+        <h2 class="section-title">Warum Beratungsprotokolle der größte Zeitfresser im Makler-Alltag sind</h2>
+        <div class="grid-3">
+            <div class="problem-card">
+                <span class="problem-icon">⏱️</span>
+                <h3>30 Minuten pro Protokoll</h3>
+                <p>Bei 20 Beratungen im Monat verlierst du 10 Stunden mit reiner Tipparbeit. Das sind 120 Stunden im Jahr — 3 volle Arbeitswochen.</p>
+            </div>
+            <div class="problem-card">
+                <span class="problem-icon">📋</span>
+                <h3>Word-Vorlagen sind ein Albtraum</h3>
+                <p>Copy-Paste aus alten Protokollen, manuelles Anpassen, fehlende Risikohinweise, vergessene Pflichtangaben. Jedes Protokoll ist eine Fehlerquelle.</p>
+            </div>
+            <div class="problem-card">
+                <span class="problem-icon">⚖️</span>
+                <h3>BaFin-Prüfungen sind gnadenlos</h3>
+                <p>Lücken im Protokoll = Sanktionen. Im Schadensfall kann ein schlechtes Protokoll dich persönlich haftbar machen. Ein Verstoß kostet 5.000–15.000€.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ==================== SECTION 3: SOLUTION ==================== -->
+<section class="solution">
+    <div class="container">
+        <h2 class="section-title">So funktioniert ProtoKI</h2>
+        <div class="steps-wrapper">
+            <!-- Step 1 -->
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Gespräch eingeben</h3>
+                <ul>
+                    <li>Kundendaten erfassen</li>
+                    <li>Bedarf dokumentieren</li>
+                    <li>Empfehlung eintragen</li>
+                </ul>
+                <span class="step-time">⏱ 2 Min</span>
+            </div>
+            <!-- Arrow -->
+            <div class="step-arrow">→</div>
+            <!-- Step 2 -->
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>AI schreibt Protokoll</h3>
+                <ul>
+                    <li>§61 VVG konform</li>
+                    <li>Risikohinweise inklusive</li>
+                    <li>BaFin-sicher formuliert</li>
+                </ul>
+                <span class="step-time">⏱ 3 Min</span>
+            </div>
+            <!-- Arrow -->
+            <div class="step-arrow">→</div>
+            <!-- Step 3 -->
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>PDF fertig zum Download</h3>
+                <ul>
+                    <li>Mit deinem Logo</li>
+                    <li>Direkt druckbar</li>
+                    <li>Kundenakte ready</li>
+                </ul>
+                <span class="step-time">⏱ 30 Sek</span>
+            </div>
+        </div>
+        <div class="time-summary">
+            <p><strong>Gesamtzeit:</strong> 5 Minuten statt 30.</p>
+            <p><strong>Gespart:</strong> 25 Minuten pro Protokoll.</p>
+            <p class="highlight">Bei 20 Protokollen/Monat: 8,3 Stunden zurück.</p>
+        </div>
+    </div>
+</section>
+<!-- ==================== SECTION 4: BENEFITS ==================== -->
+<section class="benefits">
+    <div class="container">
+        <h2 class="section-title">Warum ProtoKI anders ist</h2>
+        <div class="grid-3">
+            <div class="benefit-card">
+                <span class="benefit-icon">🛡️</span>
+                <h3>100% Compliance</h3>
+                <p>§61 VVG, IDD-Richtlinie, BaFin-Anforderungen sind im System verankert. Jedes generierte Protokoll enthält alle Pflichtbestandteile. Automatisch.</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">🇩🇪</span>
+                <h3>Made in Germany, DSGVO-konform</h3>
+                <p>Deine Kundendaten verlassen nie die EU. Kein US-Server, kein Vendor-Lock-in bei OpenAI. Wir nutzen europäische Infrastruktur. Privacy by Design.</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">⚡</span>
+                <h3>Keine Einarbeitung nötig</h3>
+                <p>Kein komplexes Setup, keine Integration, kein Training. Anmelden, erstes Protokoll erstellen. Fertig. Du sparst Zeit ab dem ersten Klick.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ==================== SECTION 5: SOCIAL PROOF ==================== -->
+<section class="social-proof">
+    <div class="container">
+        <h2 class="section-title">Das sagen Makler</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <span class="quote-mark">"</span>
+                <blockquote>Ich habe ProtoKI eine Woche getestet. Meine Protokoll-Zeit ist von 25 auf 8 Minuten gesunken. Das Tool zahlt sich nach dem dritten Protokoll ab.</blockquote>
+                <div class="testimonial-author">
+                    <strong>Michael R.</strong>
+                    <span>Versicherungsmakler seit 2015, Stuttgart</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <span class="quote-mark">"</span>
+                <blockquote>Endlich ein Tool, das §61 VVG WIRKLICH versteht. Die Risikohinweise sind präziser als meine eigenen Textbausteine. Ich nutze es für jeden Abschluss.</blockquote>
+                <div class="testimonial-author">
+                    <strong>Daniela K.</strong>
+                    <span>Finanzberaterin, München</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ==================== SECTION 6: CTA ==================== -->
+<section class="final-cta">
+    <div class="container">
+        <span class="urgency-badge">🔥 Nur noch wenige Plätze in der Beta</span>
+        <h2>Starte jetzt — kostenlos, ohne Risiko</h2>
+        <a href="https://tally.so/r/gD0r4N" target="_blank" rel="noopener" class="btn btn-primary btn-cta-large">Jetzt Zugang sichern</a>
+        <ul class="cta-trust-list">
+            <li><span class="check">✓</span> Keine Kreditkarte nötig</li>
+            <li><span class="check">✓</span> 5 Protokolle/Monat für immer gratis</li>
+            <li><span class="check">✓</span> Upgrade jederzeit möglich</li>
+        </ul>
+        <p class="cta-extra">Die ersten 50 Anmeldungen erhalten zusätzlich lebenslang Priority Support.</p>
+    </div>
+</section>
+<!-- ==================== SECTION 6: FAQ ==================== -->
+<section class="faq">
+    <div class="container">
+        <h2 class="section-title">Häufige Fragen</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Ist ProtoKI wirklich §61-VVG-konform?
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">
+                    <p>Ja. Unser System wurde von Compliance-Experten validiert und enthält alle Pflichtbestandteile nach §61 VVG und IDD-Richtlinie. Du kannst das Protokoll direkt bei einer BaFin-Prüfung vorlegen.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Was passiert mit meinen Kundendaten?
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">
+                    <p>Alle Daten werden ausschließlich auf EU-Servern verarbeitet (Frankfurt, Deutschland). Wir nutzen keine US-Cloud-Anbieter. DSGVO-konform, Ende-zu-Ende verschlüsselt. Deine Daten gehören DIR.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Muss ich meine bestehende Software (VENTA, Ameise) kündigen?
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">
+                    <p>Nein. ProtoKI ist ein Standalone-Tool, das NEBEN deiner Maklersoftware läuft. Du exportierst das fertige PDF und lädst es in deine bestehende Kundenakte hoch. Später kommt eine API-Integration.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Wie viel kostet ProtoKI nach der Testphase?
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">
+                    <p>Freemium bleibt für immer kostenlos (5 Protokolle/Monat). Pro-Version: 69€/Monat für unbegrenzte Protokolle, alle Sparten, PDF mit deinem Logo. Team-Version: 129€/Monat für 2–5 Nutzer.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Kann ich ProtoKI kündigen?
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">
+                    <p>Jederzeit, ohne Kündigungsfrist. Monatlich kündbar. Keine versteckten Kosten. Du zahlst nur, solange du Wert bekommst.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    Wer steckt hinter ProtoKI?
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">
+                    <p>Wir sind ein deutsches Team aus Versicherungs-Compliance-Experten und Entwicklern. Unser Ziel: Makler von Admin-Arbeit befreien, damit sie mehr Zeit für Kunden haben.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-logo">Proto<span>KI</span></div>
+        <div class="footer-links">
+            <a href="#">Impressum</a>
+            <a href="#">Datenschutz</a>
+            <a href="mailto:kontakt@protoki.de">Kontakt</a>
+        </div>
+        <div class="footer-bottom">
+            ProtoKI &copy; 2025 &middot; Made with <span class="heart">❤️</span> in Germany
+        </div>
+    </div>
+</footer>
+<script>
+    function toggleFaq(button) {
+        const item = button.parentElement;
+        const isOpen = item.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(function(el) {
+            el.classList.remove('open');
+        });
+        // Toggle current
+        if (!isOpen) {
+            item.classList.add('open');
+        }
+    }
+</script>
+</body>
+</html>
